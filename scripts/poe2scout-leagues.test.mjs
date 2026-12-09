@@ -6,6 +6,7 @@ import {
   getCurrentSoftcoreLeagues,
   getConfiguredActiveLeagueShortNames,
   isHardcoreLeague,
+  planLeagueRefresh,
   selectActiveSoftcoreLeague
 } from "../lib/poe2scout-leagues.mjs";
 
@@ -93,4 +94,28 @@ test("configured publication requires a nonempty array of safe league names", ()
     }), /non-empty array of safe league short names/);
   }
   assert.equal(getConfiguredActiveLeagueShortNames({}), undefined);
+});
+
+test("refresh plan follows league rollover without switching randomly", () => {
+  const config = { configured: ["forbiddenrites", "runes"], defaultLeague: "forbiddenrites" };
+  const league = (ShortName, IsCurrent) => ({ ShortName, Value: ShortName, IsCurrent });
+
+  const partlyEnded = planLeagueRefresh([league("forbiddenrites", false), league("runes", true)], config);
+  assert.deepEqual(partlyEnded.leagues, ["runes"]);
+  assert.equal(partlyEnded.defaultLeague, "runes");
+
+  const betweenLeagues = planLeagueRefresh([league("forbiddenrites", false), league("runes", false)], config);
+  assert.deepEqual(betweenLeagues.leagues, []);
+
+  const newLeague = planLeagueRefresh(
+    [league("forbiddenrites", false), league("next", true), league("nexthc", true)],
+    config
+  );
+  assert.deepEqual(newLeague.leagues, ["next"]);
+  assert.equal(newLeague.switched, true);
+
+  assert.throws(
+    () => planLeagueRefresh([league("next", true), league("other", true)], config),
+    /pin one explicitly: next, other/
+  );
 });

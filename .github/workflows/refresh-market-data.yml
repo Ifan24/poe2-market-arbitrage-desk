@@ -49,18 +49,41 @@ jobs:
         run: |
           node --input-type=module <<'NODE'
           import { spawnSync } from "node:child_process";
-          import { getConfiguredActiveLeagueShortNames } from "./lib/poe2scout-leagues.mjs";
+          import {
+            getConfiguredActiveLeagueShortNames,
+            getPoe2ScoutLeagueApiBase,
+            planLeagueRefresh
+          } from "./lib/poe2scout-leagues.mjs";
+          import { fetchJson } from "./lib/provider-fetch.mjs";
 
-          const leagues = getConfiguredActiveLeagueShortNames();
-          const defaultLeague = process.env.POE2SCOUT_DEFAULT_LEAGUE_SHORT_NAME.trim().toLowerCase();
-          if (!leagues.includes(defaultLeague)) {
+          const configured = getConfiguredActiveLeagueShortNames();
+          const configuredDefault = process.env.POE2SCOUT_DEFAULT_LEAGUE_SHORT_NAME.trim().toLowerCase();
+          if (!configured.includes(configuredDefault)) {
             throw new Error("POE2SCOUT_ACTIVE_LEAGUES_JSON must include the configured default league");
           }
+          const apiBase = getPoe2ScoutLeagueApiBase();
+          const plan = planLeagueRefresh(await fetchJson(apiBase), { configured, defaultLeague: configuredDefault });
+          if (!plan.leagues.length) {
+            console.log(`::notice::Refresh skipped: ${plan.reason}. The site keeps its last published data.`);
+            process.exit(0);
+          }
+          if (plan.switched) {
+            const pairs = await fetchJson(`${apiBase}/${plan.defaultLeague}/SnapshotPairs`);
+            if (!Array.isArray(pairs) || pairs.length === 0) {
+              console.log(`::notice::Refresh skipped: new league ${plan.defaultLeague} has no exchange data yet.`);
+              process.exit(0);
+            }
+            console.log(`::notice::Configured leagues ended. Following new league ${plan.defaultLeague}; set the repo variables to pin it.`);
+          } else if (plan.dropped.length) {
+            console.log(`::notice::Skipping ended leagues: ${plan.dropped.join(", ")}`);
+          }
+          const { leagues, defaultLeague } = plan;
           const orderedLeagues = [...new Set(leagues.filter((league) => league !== defaultLeague)), defaultLeague];
           for (const league of orderedLeagues) {
             console.log(`::group::Refresh and publish ${league}`);
             const env = {
               ...process.env,
+              POE2SCOUT_ACTIVE_LEAGUES_JSON: JSON.stringify(leagues),
               POE2SCOUT_ACTIVE_LEAGUE_SHORT_NAME: league,
               POE2SCOUT_DEFAULT_LEAGUE_SHORT_NAME: defaultLeague
             };
