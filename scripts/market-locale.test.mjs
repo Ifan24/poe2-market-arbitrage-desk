@@ -61,9 +61,9 @@ test("every non-English locale translates the category tags used by the market b
 
 test("market locales use POE2DB Currency Exchange terminology for game categories", () => {
   const expected = {
-    "zh-TW": { Currency: "通貨", ultimatum: "靈魂核心", Omens: "徵兆", vaultkeys: "聖物鑰匙" },
+    "zh-TW": { Currency: "通貨", ultimatum: "靈魂核心", Omens: "徵兆", vaultkeys: "聖物鑰匙", Conquerors: "征服者" },
     ja: { Currency: "カレンシー", fragments: "フラグメント", ultimatum: "ソウルコア", vaultkeys: "聖廟の鍵" },
-    ko: { fragments: "조각", ultimatum: "영혼 핵", "Lineage Gems": "혈통 보조 젬", vaultkeys: "성유물 보관실 열쇠" },
+    ko: { fragments: "조각", ultimatum: "영혼 핵", Conquerors: "정복자", "Lineage Gems": "혈통 보조 젬", vaultkeys: "성유물 보관실 열쇠" },
     ru: { essences: "Сущности", ultimatum: "Ядра душ", uncutgems: "Неогранённые камни", vaultkeys: "Ключи от Реликвария" },
     "zh-CN": {
       essences: "精华",
@@ -80,7 +80,7 @@ test("market locales use POE2DB Currency Exchange terminology for game categorie
     pt: { Currency: "Moeda", ultimatum: "Núcleos d'Alma", vaultkeys: "Chaves do Relicário" },
     th: { runes: "อักขระ", ultimatum: "แกนวิญญาณ", Expedition: "กองสำรวจ" },
     fr: { Currency: "Objets monétaires", ultimatum: "Noyaux d'âme", incursion: "Temple d'Atziri" },
-    de: { ultimatum: "Seelenkerne", vaultkeys: "Schlüssel zur Reliquienkammer", incursion: "Atziris Tempel" },
+    de: { ultimatum: "Seelenkerne", vaultkeys: "Schlüssel zur Reliquienkammer", incursion: "Atziris Tempel", Conquerors: "Eroberer" },
     es: { Currency: "Objetos monetarios", ultimatum: "Núcleos de alma", incursion: "Templo de Atziri" }
   };
 
