@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import type { Locale } from "@/lib/locale";
 import { LOCALE_ROUTES, SUPPORTED_LOCALES } from "@/lib/locale";
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://poe2marketdesk.com";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.poe2marketdesk.com";
 export const REPOSITORY_URL = "https://github.com/Ifan24/poe2-market-arbitrage-desk";
 export const SITE_NAME = "POE2 Market Arbitrage Desk";
 export const SITE_DESCRIPTION =
-  "Compare Path of Exile 2 currency routes, integer trade lots, ROI, stock, and gold-cost efficiency in a fast market arbitrage dashboard.";
+  "Path of Exile 2 currency exchange prices and arbitrage routes. Compare trade lots, ROI, stock, and gold cost for Divine, Exalted, and Chaos Orb trades.";
 export const SITE_NAME_ZH_TW = "POE2 市場套利工作台";
 export const SITE_DESCRIPTION_ZH_TW =
   "快速比較 Path of Exile 2 通貨路線、整數批量、ROI、庫存與金幣效率的市場套利工具。";
@@ -82,47 +82,47 @@ export function getOpenGraphAlternateLocales(locale: Locale) {
 const PAGE_COPY = {
   home: {
     en: {
-      title: SITE_NAME,
+      title: `POE2 Currency Exchange Prices & Arbitrage Routes | ${SITE_NAME}`,
       description: SITE_DESCRIPTION
     },
     "zh-TW": {
-      title: SITE_NAME_ZH_TW,
+      title: `POE2 通貨價格與套利路線 | ${SITE_NAME_ZH_TW}`,
       description: SITE_DESCRIPTION_ZH_TW
     },
     ja: {
-      title: SITE_NAME_JA,
+      title: `POE2 カレンシー価格と裁定ルート | ${SITE_NAME_JA}`,
       description: SITE_DESCRIPTION_JA
     },
     ko: {
-      title: SITE_NAME_KO,
+      title: `POE2 화폐 시세와 차익거래 경로 | ${SITE_NAME_KO}`,
       description: SITE_DESCRIPTION_KO
     },
     ru: {
-      title: SITE_NAME_RU,
+      title: `POE2: цены на валюту и арбитражные маршруты | ${SITE_NAME_RU}`,
       description: SITE_DESCRIPTION_RU
     },
     "zh-CN": {
-      title: SITE_NAME_ZH_CN,
+      title: `POE2 通货价格与套利路线 | ${SITE_NAME_ZH_CN}`,
       description: SITE_DESCRIPTION_ZH_CN
     },
     pt: {
-      title: SITE_NAME_PT,
+      title: `POE2: preços de moedas e rotas de arbitragem | ${SITE_NAME_PT}`,
       description: SITE_DESCRIPTION_PT
     },
     th: {
-      title: SITE_NAME_TH,
+      title: `POE2 ราคาเงินตราและเส้นทางเก็งกำไร | ${SITE_NAME_TH}`,
       description: SITE_DESCRIPTION_TH
     },
     fr: {
-      title: SITE_NAME_FR,
+      title: `POE2 : prix des devises et routes d'arbitrage | ${SITE_NAME_FR}`,
       description: SITE_DESCRIPTION_FR
     },
     de: {
-      title: SITE_NAME_DE,
+      title: `POE2: Währungspreise und Arbitrage-Routen | ${SITE_NAME_DE}`,
       description: SITE_DESCRIPTION_DE
     },
     es: {
-      title: SITE_NAME_ES,
+      title: `POE2: precios de monedas y rutas de arbitraje | ${SITE_NAME_ES}`,
       description: SITE_DESCRIPTION_ES
     }
   },

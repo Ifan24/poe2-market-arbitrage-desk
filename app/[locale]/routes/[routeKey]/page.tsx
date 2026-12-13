@@ -36,6 +36,7 @@ export async function generateMetadata({ params }: LocaleRouteDetailPageProps): 
   return {
     title,
     description,
+    robots: { index: false, follow: true },
     alternates: {
       canonical: path,
       languages: getLanguageAlternates((localeRoute) => `${localeRoute.path}/routes/${routeKey}`)
