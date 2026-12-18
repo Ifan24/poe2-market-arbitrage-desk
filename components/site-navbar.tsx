@@ -247,7 +247,7 @@ export function SiteNavbar({
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="sm" className="md:hidden"><MenuIcon />{copy.browse}<ChevronDownIcon className="opacity-60" /></Button>
+              <Button variant="outline" size="sm" className="md:hidden"><MenuIcon /><span className="sr-only sm:not-sr-only">{copy.browse}</span><ChevronDownIcon className="hidden opacity-60 sm:block" /></Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-52">
               <DropdownMenuLabel>{copy.browse}</DropdownMenuLabel>
@@ -283,7 +283,7 @@ export function SiteNavbar({
           <Select value={locale} onValueChange={(value) => switchLocale(value as Locale)}>
             <SelectTrigger
               aria-label={`${t.language}: ${LOCALE_OPTIONS.find((option) => option.value === locale)?.label ?? locale}`}
-              className="w-[4.75rem] justify-start sm:w-24"
+              className="w-20 justify-start gap-1 px-2 sm:w-24 sm:gap-2 sm:px-3"
             >
               <LanguagesIcon />
               <span>{LOCALE_TRIGGER_LABELS[locale]}</span>
