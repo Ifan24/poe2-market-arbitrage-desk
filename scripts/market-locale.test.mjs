@@ -28,7 +28,10 @@ test("market locale translates known currency names and category suffixes", () =
   assert.equal(formatItemName({ name: "Test Omen [omens]" }, "zh-TW"), "Test Omen [徵兆]");
   assert.equal(formatItemName({ name: "Test Omen [omens]" }, "ja"), "Test Omen [お告げ]");
   assert.equal(formatItemName({ name: "Test Omen [omens]" }, "ko"), "Test Omen [징조]");
-  assert.equal(formatItemName({ name: "Test Omen [omens]" }, "en"), "Test Omen [omens]");
+  assert.equal(formatItemName({ name: "Test Omen [omens]" }, "en"), "Test Omen [Omens]");
+  assert.equal(formatItemName({ name: "Soul Core of Quipolatl [ultimatum]" }, "en"), "Soul Core of Quipolatl [Soul Cores]");
+  assert.equal(formatItemName({ name: "Uncut Spirit Gem (Level 14) [uncutgems]" }, "en"), "Uncut Spirit Gem (Level 14) [Uncut Gems]");
+  assert.equal(formatTag("vaultkeys", "en"), "Reliquary Keys");
   assert.equal(formatTag("Base Currency", "zh-TW"), "基礎通貨");
   assert.equal(formatTag("Base Currency", "ja"), "基本通貨");
   assert.equal(formatTag("Base Currency", "ko"), "기본 화폐");
@@ -40,7 +43,7 @@ test("market locale translates known currency names and category suffixes", () =
   assert.equal(formatTag("vaultkeys", "zh-TW"), "聖物鑰匙");
 });
 
-test("every non-English locale translates the category tags used by the market baseline", () => {
+test("every locale shows a category name for the tags used by the market baseline", () => {
   const baselineTags = new Set(
     marketBaseline.state.items.map((item) => item.tag || item.category).filter(Boolean)
   );
@@ -57,6 +60,9 @@ test("every non-English locale translates the category tags used by the market b
 
     assert.deepEqual(untranslatedTags, [], `${locale} has untranslated market category tags`);
   }
+
+  const rawEnglishTags = [...baselineTags].filter((tag) => /^[a-z]/.test(formatTag(tag, "en")));
+  assert.deepEqual(rawEnglishTags, [], "en shows raw market category tags");
 });
 
 test("market locales use POE2DB Currency Exchange terminology for game categories", () => {

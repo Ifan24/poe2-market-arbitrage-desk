@@ -37,7 +37,27 @@ export const LOCALE_TRIGGER_LABELS: Record<Locale, string> = {
 // POE2DB's localized Currency Exchange pages. App-only terms such as "Base Currency"
 // remain product copy because POE2DB has no equivalent category.
 const TAG_LABELS: Record<Locale, Record<string, string>> = {
-  en: {},
+  en: {
+    abyss: "Abyss",
+    fragments: "Fragments",
+    idol: "Idols",
+    incursion: "Atziri's Temple",
+    runes: "Runes",
+    essences: "Essences",
+    expedition: "Expedition",
+    ritual: "Ritual",
+    delirium: "Delirium",
+    breach: "Breach",
+    ultimatum: "Soul Cores",
+    gems: "Gems",
+    catalysts: "Catalysts",
+    omens: "Omens",
+    soulcores: "Soul Cores",
+    uncutgems: "Uncut Gems",
+    vaal: "Atziri's Temple",
+    vaultkeys: "Reliquary Keys",
+    verisium: "Verisium"
+  },
   "zh-TW": {
     Abyss: "深淵",
     "Abyssal Bones": "深淵骸骨",
@@ -2802,12 +2822,8 @@ export function formatTag(tag: string | undefined, locale: Locale) {
 }
 
 export function formatItemName(item: Pick<MarketItem, "name">, locale: Locale) {
-  if (locale === "en") {
-    return item.name;
-  }
-
   const baseName = stripItemSuffix(item.name);
-  const translated = ITEM_NAME_TRANSLATIONS[locale][baseName] || baseName;
+  const translated = locale === "en" ? baseName : ITEM_NAME_TRANSLATIONS[locale][baseName] || baseName;
   const suffix = getItemSuffix(item.name);
   return suffix ? `${translated} [${formatTag(suffix, locale)}]` : translated;
 }
