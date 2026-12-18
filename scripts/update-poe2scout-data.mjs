@@ -249,11 +249,13 @@ function buildRows(snapshotPairs, baseRates) {
 
     row.rates[baseCurrencyName] = price;
     row.priceExaltedByCurrency[baseCurrencyName] = priceExalted;
+    if (!row.maxVolumeCurrency || valueTraded > row.volume) {
+      row.maxVolumeCurrency = baseCurrencyName;
+    }
     row.volume = Math.max(row.volume, valueTraded);
     row.valueTradedExalted = Math.max(row.valueTradedExalted, pairVolume, valueTraded);
     row.highestStock = Math.max(row.highestStock, highestStock);
     row.priceExalted = row.priceExalted === null ? priceExalted : Math.min(row.priceExalted, priceExalted ?? row.priceExalted);
-    row.maxVolumeCurrency ||= baseCurrencyName;
   }
 
   return Array.from(rows.values()).filter((row) => Object.keys(row.rates).length > 0);
