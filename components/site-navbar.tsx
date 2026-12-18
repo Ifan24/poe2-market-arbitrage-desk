@@ -260,7 +260,7 @@ export function SiteNavbar({
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <Select value={selectedLeagueId || undefined} onValueChange={handleLeagueChange}>
+          <Select value={selectedLeagueId} onValueChange={handleLeagueChange}>
             <SelectTrigger
               aria-label={`${t.league}: ${selectedLeagueName}`}
               className="h-9 w-[6.75rem] justify-start px-2 text-xs sm:w-36 sm:px-3 sm:text-sm md:w-44"
