@@ -752,7 +752,7 @@ export function MarketTrendsPage({ initialData, initialLocale, dataSource }: Mar
               </div>
               <h1 className="mt-3 text-2xl font-semibold tracking-normal sm:text-3xl">{t.trends}</h1>
               <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-                {t.trendConfidenceDescription} - <LocalSnapshotTime value={latestDate} locale={locale} t={t} />
+                {t.trendConfidenceDescription} · <LocalSnapshotTime value={latestDate} locale={locale} t={t} />
               </p>
             </div>
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center">

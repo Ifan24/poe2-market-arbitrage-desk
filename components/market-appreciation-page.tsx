@@ -177,7 +177,7 @@ export function MarketAppreciationPage({ initialData, initialLocale, dataSource 
               </div>
               <h1 className="mt-3 text-2xl font-semibold tracking-normal sm:text-3xl">{t.storeValue}</h1>
               <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-                {t.appreciationSignalsDescription} - <LocalSnapshotTime value={latestDate} locale={locale} t={t} />
+                {t.appreciationSignalsDescription} · <LocalSnapshotTime value={latestDate} locale={locale} t={t} />
               </p>
             </div>
           </div>

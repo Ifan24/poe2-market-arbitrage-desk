@@ -302,7 +302,7 @@ export function MarketRouteDetailPage({ initialData, initialLocale, dataSource, 
                       buy: formatItemName({ name: row.mode.buyCurrencyName }, locale),
                       sell: formatItemName({ name: row.mode.sellCurrencyName }, locale)
                     })}{" "}
-                    - <LocalSnapshotTime value={latestDate} locale={locale} t={t} />
+                    · <LocalSnapshotTime value={latestDate} locale={locale} t={t} />
                   </p>
                 </div>
               </div>
