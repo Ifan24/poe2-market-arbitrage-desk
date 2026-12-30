@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { DEFAULT_MARKET_FILTERS } from "../lib/market-arbitrage.ts";
-import { decodeTrendRouteKey, encodeTrendRouteKey, getTrendRouteHref } from "../lib/trend-route-links.ts";
+import { decodeTrendRouteKey, encodeTrendRouteKey, getTrendRouteHref, isPossibleTrendRouteKey } from "../lib/trend-route-links.ts";
+import { slug } from "../lib/market-snapshot.mjs";
 import { buildTrendRows, filterTrendRows, getTrendCategories, getTrendRouteInsights, getTrendRouteRow } from "../lib/trends-model.ts";
 
 function state() {
@@ -170,6 +171,24 @@ test("trend route links preserve route keys as one path segment", () => {
   assert.equal(encoded, "target-alloy%7Ccur-exalted-orb%7Ccur-divine-orb");
   assert.equal(decodeTrendRouteKey(encoded), routeKey);
   assert.equal(getTrendRouteHref("zh-TW", routeKey), "/cn/routes/target-alloy%7Ccur-exalted-orb%7Ccur-divine-orb");
+});
+
+test("route validation accepts new target slugs but rejects impossible currency pairs and malformed keys", () => {
+  const pair = "cur-exalted-orb|cur-divine-orb";
+  assert.ok(isPossibleTrendRouteKey(`target-new-league-item|${pair}`));
+  const longTarget = slug(`${"a".repeat(71)}-item`, "target");
+  assert.ok(isPossibleTrendRouteKey(`${longTarget}|${pair}`));
+  for (const key of [
+    "totally|made|up",
+    `made-up|${pair}`,
+    `target-|${pair}`,
+    `target-item|${pair}|extra`,
+    "target-item|cur-chaos-orb",
+    "target-item|cur-chaos-orb|cur-chaos-orb",
+    "target-item|cur-invented-orb|cur-divine-orb"
+  ]) {
+    assert.equal(isPossibleTrendRouteKey(key), false, key);
+  }
 });
 
 test("trends model default filters keep rows without confidence data", () => {

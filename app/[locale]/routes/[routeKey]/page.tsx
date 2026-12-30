@@ -6,7 +6,7 @@ import { getLocaleFromRoute, SUPPORTED_LOCALE_ROUTES, type LocaleRoute } from "@
 import { toMarketDataShell, toPublicMarketData } from "@/lib/market-data";
 import { readMarketDataBootstrap } from "@/lib/market-data-source";
 import { UI_TEXT } from "@/lib/market-locale";
-import { decodeTrendRouteKey } from "@/lib/trend-route-links";
+import { decodeTrendRouteKey, isPossibleTrendRouteKey } from "@/lib/trend-route-links";
 import { getLanguageAlternates, getOpenGraphAlternateLocales, getOpenGraphLocale, getSiteUrl } from "@/lib/site-metadata";
 
 type LocaleRouteDetailPageProps = {
@@ -64,7 +64,7 @@ export default async function LocalizedRouteDetail({ params }: LocaleRouteDetail
   }
 
   const decodedRouteKey = decodeTrendRouteKey(routeKey);
-  if (!decodedRouteKey) {
+  if (!isPossibleTrendRouteKey(decodedRouteKey)) {
     notFound();
   }
 
