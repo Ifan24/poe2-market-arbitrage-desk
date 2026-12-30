@@ -5,7 +5,8 @@ import { MarketDashboard } from "@/components/market-dashboard";
 import { MarketSeoSummary } from "@/components/market-seo-summary";
 import { getLocaleFromRoute, SUPPORTED_LOCALE_ROUTES, type LocaleRoute } from "@/lib/locale";
 import { readMarketDataBootstrap } from "@/lib/market-data-source";
-import { toMarketDataShell, toPublicMarketData } from "@/lib/market-data";
+import { toPublicMarketData } from "@/lib/market-data";
+import { toMarketPreview } from "@/lib/market-preview";
 import { buildMarketSeoSummary } from "@/lib/market-seo-summary";
 import { getLocalizedPageMetadata } from "@/lib/site-metadata";
 
@@ -60,7 +61,7 @@ export default async function LocalizedHome({ params }: LocalePageProps) {
 
   const bootstrap = await readMarketDataBootstrap();
   const baselineData = toPublicMarketData(bootstrap.initialData);
-  const marketData = bootstrap.source.requireRemote ? toMarketDataShell(baselineData) : baselineData;
+  const marketData = bootstrap.source.requireRemote ? toMarketPreview(baselineData, locale, "home") : baselineData;
   const marketSummary = buildMarketSeoSummary(baselineData);
 
   return (

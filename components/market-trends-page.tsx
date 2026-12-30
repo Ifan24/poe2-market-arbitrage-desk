@@ -15,6 +15,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
 
+import { MarketPricePreview } from "@/components/market-price-preview";
 import { CategoryBadge, CategoryIcon, CurrencyName, ItemIcon } from "@/components/market-display";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -38,8 +39,9 @@ import {
   SelectValue
 } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import type { MarketData, MarketItem } from "@/lib/market-data";
+import type { MarketItem } from "@/lib/market-data";
 import type { MarketDataSourceConfig } from "@/lib/market-data-source";
+import type { MarketPageData } from "@/lib/market-preview";
 import { loadMarketDataBundle, useSelectedLeagueId } from "@/lib/market-data-client";
 import { normalizeFilters, type MarketFilters } from "@/lib/market-arbitrage";
 import type { Locale } from "@/lib/locale";
@@ -67,7 +69,7 @@ import {
 } from "@/lib/trends-model";
 
 type MarketTrendsPageProps = {
-  initialData: MarketData;
+  initialData: MarketPageData;
   initialLocale: Locale;
   dataSource: MarketDataSourceConfig;
 };
@@ -739,6 +741,10 @@ export function MarketTrendsPage({ initialData, initialLocale, dataSource }: Mar
   useEffect(() => {
     setLocale(initialLocale);
   }, [initialLocale]);
+
+  if (marketData.preview) {
+    return <MarketPricePreview preview={marketData.preview} locale={locale} error={remoteError} />;
+  }
 
   return (
     <div className="market-shell min-h-screen">

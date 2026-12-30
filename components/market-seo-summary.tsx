@@ -27,7 +27,7 @@ export function MarketSeoSummary({ summary, locale }: MarketSeoSummaryProps) {
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 py-8 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <p className="text-xs font-medium uppercase tracking-normal text-muted-foreground">
-            {summary.league.name} · {formatDate(summary.generatedAt, locale, t)}
+            {summary.league.name} · {formatDate(summary.generatedAt, locale, t, "UTC")}
           </p>
           <h2 id="market-overview-heading" className="mt-2 text-xl font-semibold tracking-normal">
             {t.marketOverview}

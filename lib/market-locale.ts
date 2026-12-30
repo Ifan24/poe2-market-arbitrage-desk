@@ -2850,7 +2850,8 @@ export function formatPercent(value: number, locale: Locale = DEFAULT_MARKET_LOC
 export function formatDate(
   value: string | undefined,
   locale: Locale = DEFAULT_MARKET_LOCALE,
-  t: UiText = UI_TEXT[DEFAULT_MARKET_LOCALE]
+  t: UiText = UI_TEXT[DEFAULT_MARKET_LOCALE],
+  timeZone?: string
 ) {
   if (!value) {
     return t.noSnapshot;
@@ -2862,6 +2863,8 @@ export function formatDate(
   }
 
   return new Intl.DateTimeFormat(locale, {
+    timeZone,
+    timeZoneName: timeZone ? "short" : undefined,
     month: "short",
     day: "numeric",
     hour: "2-digit",

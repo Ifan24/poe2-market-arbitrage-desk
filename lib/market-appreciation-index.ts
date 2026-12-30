@@ -145,6 +145,13 @@ function getSnapshotTime(snapshot: MarketData) {
   return Number.isNaN(date.valueOf()) ? null : date.toISOString();
 }
 
+// One observation supports prices and liquidity, but not a trend signal.
+export function getStoreValuePrices(state: MarketState) {
+  return [...getAssetSamples(state).values()]
+    .filter((sample) => sample.priceDivine >= MIN_STORE_VALUE_DIVINE)
+    .sort((a, b) => b.volume - a.volume);
+}
+
 function getAssetSamples(state: MarketState) {
   const itemsById = new Map(state.items.map((item) => [item.id, item]));
   const samples = new Map<string, AssetSample>();

@@ -4,6 +4,7 @@ import { ArrowDownUpIcon, FilterIcon, SearchIcon, TrendingUpIcon } from "lucide-
 import { useEffect, useMemo, useState } from "react";
 import { Area, AreaChart } from "recharts";
 
+import { MarketPricePreview } from "@/components/market-price-preview";
 import { CategoryBadge, CurrencyName, ItemIcon } from "@/components/market-display";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -14,8 +15,8 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrig
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { buildAppreciationRows, filterAppreciationRows } from "@/lib/appreciation-model";
 import type { Locale } from "@/lib/locale";
-import type { MarketData } from "@/lib/market-data";
 import type { MarketDataSourceConfig } from "@/lib/market-data-source";
+import type { MarketPageData } from "@/lib/market-preview";
 import { loadMarketDataBundle, useSelectedLeagueId } from "@/lib/market-data-client";
 import {
   UI_TEXT,
@@ -29,7 +30,7 @@ import type { AppreciationSignal } from "@/lib/market-appreciation-index";
 import type { MarketTrendIndex } from "@/lib/market-trend-index";
 
 type MarketAppreciationPageProps = {
-  initialData: MarketData;
+  initialData: MarketPageData;
   initialLocale: Locale;
   dataSource: MarketDataSourceConfig;
 };
@@ -164,6 +165,10 @@ export function MarketAppreciationPage({ initialData, initialLocale, dataSource 
   const appreciationUnavailable = Boolean(trendIndex && !trendIndex.appreciation);
   const latestDate = trendIndex?.appreciation?.generatedAt || trendIndex?.generatedAt || marketData.state.importedAt;
   const bestRow = rows[0];
+
+  if (marketData.preview) {
+    return <MarketPricePreview preview={marketData.preview} locale={locale} error={remoteError} />;
+  }
 
   return (
     <div className="market-shell min-h-screen">

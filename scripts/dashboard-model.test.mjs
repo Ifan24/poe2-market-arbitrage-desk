@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { buildDashboardModel } from "../lib/dashboard-model.ts";
 import { DEFAULT_MARKET_FILTERS } from "../lib/market-arbitrage.ts";
+import { toMarketPreview } from "../lib/market-preview.ts";
 
 const state = {
   items: [
@@ -51,6 +52,25 @@ const state = {
     }
   ]
 };
+
+test("daily previews carry only dated price rows, with the best route per item and no invented history", () => {
+  const importedAt = "2026-12-29T22:51:05.536Z";
+  const data = { state: { ...state, importedAt }, generatedAt: "2026-12-30T00:00:00.000Z" };
+  const home = toMarketPreview(data, "en", "home");
+  assert.deepEqual(home.state.items, []);
+  assert.deepEqual(home.state.targets, []);
+  assert.deepEqual(home.state.pairs, []);
+  assert.equal(home.preview.importedAt, importedAt);
+  assert.deepEqual(home.preview.rows.map((row) => row.id), ["target-omen"]);
+  assert.deepEqual(home.preview.rows[0].values.slice(0, 3), ["40 Exalted Orb", "0.5 Divine Orb", "+25%"]);
+
+  const trends = toMarketPreview(data, "ko", "trends");
+  assert.equal(trends.preview.rows[0].href, "/kr/routes/target-omen%7Ccur-exalted-orb%7Ccur-divine-orb");
+  assert.deepEqual(trends.preview.rows[0].values.slice(0, 2), ["40 엑잘티드 오브", "0.5 신성한 오브"]);
+
+  const store = toMarketPreview(data, "en", "store-value");
+  assert.deepEqual(store.preview.rows.map((row) => row.values), [["0.5", "10,000", "500"]]);
+});
 
 function buildModel(overrides = {}) {
   return buildDashboardModel({

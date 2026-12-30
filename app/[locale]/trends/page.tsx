@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 
 import { MarketTrendsPage } from "@/components/market-trends-page";
 import { getLocaleFromRoute, SUPPORTED_LOCALE_ROUTES, type LocaleRoute } from "@/lib/locale";
-import { toMarketDataShell, toPublicMarketData } from "@/lib/market-data";
+import { toPublicMarketData } from "@/lib/market-data";
+import { toMarketPreview } from "@/lib/market-preview";
 import { readMarketDataBootstrap } from "@/lib/market-data-source";
 import { getLocalizedPageMetadata } from "@/lib/site-metadata";
 
@@ -58,7 +59,7 @@ export default async function LocalizedTrends({ params }: LocaleTrendsPageProps)
 
   const bootstrap = await readMarketDataBootstrap();
   const baselineData = toPublicMarketData(bootstrap.initialData);
-  const marketData = bootstrap.source.requireRemote ? toMarketDataShell(baselineData) : baselineData;
+  const marketData = bootstrap.source.requireRemote ? toMarketPreview(baselineData, locale, "trends") : baselineData;
 
   return <MarketTrendsPage initialData={marketData} initialLocale={locale} dataSource={bootstrap.source} />;
 }

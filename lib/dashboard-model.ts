@@ -1,4 +1,5 @@
 import type { MarketItem, MarketState } from "./market-data.ts";
+import { buildTrendRows } from "./trends-model.ts";
 import {
   type BestCurrencySide,
   filterTargetResults,
@@ -22,6 +23,19 @@ export type RoutedTargetResult = {
   result: TargetResult;
   mode: MarketRoute;
 };
+
+// Without history the trend ranking uses ROI, then volume. Show each
+// target once even if several currency pairs pass the default filters.
+export function getBestRoutesByTarget(state: MarketState) {
+  const seen = new Set<string>();
+  return buildTrendRows(state, null).filter(({ item }) => {
+    if (seen.has(item.id)) {
+      return false;
+    }
+    seen.add(item.id);
+    return true;
+  });
+}
 
 export type DashboardModelInput = {
   state: MarketState;

@@ -23,6 +23,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { ComponentType, SVGProps } from "react";
 import { toast } from "sonner";
 
+import { MarketPricePreview } from "@/components/market-price-preview";
 import { LandingHelperToast } from "@/components/landing-helper-toast";
 import {
   CategoryBadge,
@@ -100,12 +101,13 @@ import {
   saveDismissedSnapshotReminderSlot,
   setDocumentLocale
 } from "@/lib/dashboard-preferences";
-import type { MarketData, MarketItem } from "@/lib/market-data";
+import type { MarketItem } from "@/lib/market-data";
 import type {
   MarketDataManifest,
   MarketDataSourceConfig,
   MarketDataStatus
 } from "@/lib/market-data-source";
+import type { MarketPageData } from "@/lib/market-preview";
 import { loadMarketDataBundle, useSelectedLeagueId } from "@/lib/market-data-client";
 import type { Locale } from "@/lib/locale";
 import {
@@ -126,7 +128,7 @@ import {
 import { cn } from "@/lib/utils";
 
 type DashboardProps = {
-  initialData: MarketData;
+  initialData: MarketPageData;
   initialLocale: Locale;
   dataSource: MarketDataSourceConfig;
 };
@@ -1019,6 +1021,10 @@ export function MarketDashboard({ initialData, initialLocale, dataSource }: Dash
     setFavoriteItemIds((current) =>
       current.includes(itemId) ? current.filter((id) => id !== itemId) : [...current, itemId]
     );
+  }
+
+  if (marketData.preview) {
+    return <MarketPricePreview preview={marketData.preview} locale={locale} error={remoteError} />;
   }
 
   const isWaitingForRequiredRemoteData = dataSource.requireRemote && !remoteManifest && !remoteError;
